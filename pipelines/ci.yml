@@ -1,49 +1,133 @@
 trigger:
-  branches: 
-    include: 
+  branches:
+    include:
       - develop
       - feature/*
+
+pr:
+  branches:
+    include:
+      - develop
 
 pool:
   vmImage: ubuntu-latest
 
 variables:
-  imageRepository: expenseflow/backend
-  dockerRegistryServiceConnection: expenseflow-acr-connection
-  containerRegistry: expenseflowacrapp.azurecr.io
-  dockerfilePath: backend/Dockerfile
-  tag: $(Build.BuildId)
+  acrServiceConnection: 'expenseflow-acr-connection'
+  acrLoginServer: 'expenseflowacrapp.azurecr.io'
+
+  backendRepository: 'expenseflow/backend'
+  frontendRepository: 'expenseflow/frontend'
+
+  backendDockerfile: 'backend/Dockerfile'
+  frontendDockerfile: 'frontend/Dockerfile'
+
+  imageTag: '$(Build.BuildId)'
 
 stages:
-- stage: Build 
+
+# =========================
+# Backend Validation
+# =========================
+- stage: BackendValidation
+  displayName: Backend Validation
+
+  jobs:
+  - job: BackendTests
+    displayName: Run Backend Tests
+
+    steps:
+
+    - checkout: self
+
+    - task: UsePythonVersion@0
+      inputs:
+        versionSpec: '3.12'
+
+    - script: |
+        python -m pip install --upgrade pip
+        pip install -r backend/requirements.txt
+        pip install pytest pytest-asyncio httpx
+      displayName: Install Backend Dependencies
+
+    - script: |
+        cd backend
+        pytest tests -v
+      displayName: Run Backend Tests
+
+# =========================
+# Frontend Validation
+# =========================
+- stage: FrontendValidation
+  displayName: Frontend Validation
+  dependsOn: BackendValidation
+
+  jobs:
+  - job: FrontendBuild
+    displayName: Validate Frontend Build
+
+    steps:
+
+    - checkout: self
+
+    - task: NodeTool@0
+      inputs:
+        versionSpec: '22.x'
+
+    - script: |
+        cd frontend
+        npm ci
+        npm run build
+      displayName: Build Frontend
+
+# =========================
+# Build and Push Backend
+# =========================
+- stage: BuildBackendImage
+  displayName: Build Backend Docker Image
+  dependsOn: FrontendValidation
 
   jobs:
   - job: BuildBackend
 
     steps:
 
-    - checkout: self 
+    - checkout: self
 
     - task: Docker@2
-      displayName: Build and Push Backend 
-
-      inputs: 
-        command: buildAndPush
-        repository: $(imageRepository)
-        dockerfile: $(dockerfilePath)
-        containerRegistry: $(dockerRegistryServiceConnection)
-        tags: |
-          $(tag)
-          latest
-
-    - task: Docker@2
-      displayName: Build and Push Frontend
+      displayName: Build and Push Backend Image
 
       inputs:
         command: buildAndPush
-        repository: expenseflow/frontend
-        dockerfile: frontend/Dockerfile
-        containerRegistry: $(dockerRegistryServiceConnection)
+        repository: $(backendRepository)
+        dockerfile: $(backendDockerfile)
+        containerRegistry: $(acrServiceConnection)
         tags: |
-          $(tag)
+          $(imageTag)
+          latest
+
+# =========================
+# Build and Push Frontend
+# =========================
+- stage: BuildFrontendImage
+  displayName: Build Frontend Docker Image
+  dependsOn: BuildBackendImage
+
+  jobs:
+  - job: BuildFrontend
+
+    steps:
+
+    - checkout: self
+
+    - task: Docker@2
+      displayName: Build and Push Frontend Image
+
+      inputs:
+        command: buildAndPush
+        repository: $(frontendRepository)
+        dockerfile: $(frontendDockerfile)
+        containerRegistry: $(acrServiceConnection)
+        tags: |
+          $(imageTag)
           latest
