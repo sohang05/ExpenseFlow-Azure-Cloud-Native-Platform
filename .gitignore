@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.sqlite3
+.venv/
+
+# Node
+node_modules/
+dist/
+
+# Environment
+.env
+.env.*
+
+# Uploads
+uploads/*
+!uploads/.gitkeep
+
+# VSCode
+.vscode/
+
+# Logs
+*.log
+
+# Docker
+docker-data/
+
+# Kubernetes
+*.kubeconfig
