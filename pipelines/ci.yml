@@ -1,0 +1,36 @@
+trigger:
+  branches: 
+    include: 
+      - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  imageRepository: expenseflow/backend
+  dockerRegistryServiceConnection: expenseflow-acr-connection
+  containerRegistry: expenseflowacrapp.azurecr.io
+  dockerfilePath: backend/Dockerfile
+  tag: $(Build.BuildId)
+
+stages:
+- stage: Build 
+
+  jobs:
+  - job: BuildBackend
+
+    steps:
+
+    - checkout: self 
+
+    - task: Docker@2
+      displayName: Build and Push Backend 
+
+      inputs: 
+        command: buildAndPush
+        repository: $(imageRepository)
+        dockerfile: $(dockerfilePath)
+        containerRegistry: $(dockerRegistryServiceConnection)
+        tags: |
+          $(tag)
+          latest
