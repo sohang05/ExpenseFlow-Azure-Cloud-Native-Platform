@@ -1,11 +1,9 @@
-- task: Docker@2
-  displayName: Build and Push Frontend
+from fastapi.testclient import TestClient
+from server import app
 
-  inputs:
-    command: buildAndPush
-    repository: expenseflow/frontend
-    dockerfile: frontend/Dockerfile
-    containerRegistry: $(dockerRegistryServiceConnection)
-    tags: |
-      $(tag)
-      latest
+client = TestClient(app)
+
+def test_root_endpoint():
+    response = client.get("/api/")
+    assert response.status_code == 200
+    assert response.json()["status"] == "ok"

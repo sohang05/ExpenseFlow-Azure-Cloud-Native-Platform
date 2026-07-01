@@ -52,8 +52,8 @@ stages:
 
     - script: |
         cd backend
-        pytest tests -v
-      displayName: Run Backend Tests
+        PYTHONPATH=. pytest tests -v
+        displayName: "Run Backend Tests"
 
 # =========================
 # Frontend Validation
