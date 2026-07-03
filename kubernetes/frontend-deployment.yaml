@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
       - name: frontend
-        image: expenseflowacrapp.azurecr.io/expenseflow/frontend:v3
+        image: expenseflowacrapp.azurecr.io/expenseflow/frontend:latest
         ports:
         - containerPort: 80
 

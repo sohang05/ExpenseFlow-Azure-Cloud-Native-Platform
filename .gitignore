@@ -29,3 +29,5 @@ docker-data/
 
 # Kubernetes
 *.kubeconfig
+kubernetes/backend-secret.yaml
+kubernetes/mongo-secret.yaml
