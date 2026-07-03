@@ -1,6 +1,10 @@
 import axios from "axios";
 
+<<<<<<< HEAD
 export const API_BASE = import.meta.env.VITE_BACKEND_URL || "";
+=======
+export const API_BASE = window.location.origin;
+>>>>>>> f8c6378 (Add Kubernetes configs for backend, frontend, and MongoDB)
 
 const api = axios.create({
   baseURL: `${API_BASE}/api`,

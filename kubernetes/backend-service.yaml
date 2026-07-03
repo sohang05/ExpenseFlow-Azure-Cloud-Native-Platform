@@ -10,4 +10,8 @@ spec:
   - port: 8000
     targetPort: 8000
     protocol: TCP
+<<<<<<< HEAD
   type: ClusterIP
+=======
+  type: LoadBalancer
+>>>>>>> f8c6378 (Add Kubernetes configs for backend, frontend, and MongoDB)

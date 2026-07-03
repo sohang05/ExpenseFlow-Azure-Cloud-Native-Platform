@@ -15,7 +15,11 @@ spec:
     spec:
       containers:
       - name: frontend
+<<<<<<< HEAD
         image: expenseflowacrapp.azurecr.io/expenseflow/frontend:v5
+=======
+        image: expenseflowacrapp.azurecr.io/expenseflow/frontend:v3
+>>>>>>> f8c6378 (Add Kubernetes configs for backend, frontend, and MongoDB)
         ports:
         - containerPort: 80
 

@@ -9,4 +9,8 @@ spec:
   ports:
   - port: 80
     targetPort: 80
+<<<<<<< HEAD
   type: ClusterIP
+=======
+  type: LoadBalancer
+>>>>>>> f8c6378 (Add Kubernetes configs for backend, frontend, and MongoDB)
