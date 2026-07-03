@@ -500,6 +500,10 @@ async def export_report(_: dict = Depends(get_current_user)):
         headers={"Content-Disposition": "attachment; filename=expense_report.csv"},
     )
 
+@app.get("/health")
+async def health():
+    return {"status": "healthy"}
+
 
 async def seed_user(email: str, password: str, name: str, role: str, department: str, manager_id: Optional[str] = None):
     existing = await db.users.find_one({"email": email})
@@ -539,10 +543,16 @@ async def shutdown():
 
 
 app.include_router(api)
+
+
 app.add_middleware(
     CORSMiddleware,
+    allow_origins=[
+        "http://20.204.250.8",
+        "http://localhost:5173",
+        "http://localhost:3000",
+    ],
     allow_credentials=True,
-    allow_origins=[o.strip() for o in os.getenv("CORS_ORIGINS", "http://localhost:5173").split(",")],
     allow_methods=["*"],
     allow_headers=["*"],
 )
