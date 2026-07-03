@@ -1,0 +1,49 @@
+trigger:
+  branches:
+    include:
+      - develop
+      - feature/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  kubernetesServiceConnection: expenseflow-aks-connection
+  namespace: expenseflow
+
+stages:
+
+- stage: Deploy
+  jobs:
+
+  - deployment: DeployToAKS
+
+    environment: expenseflow-prod
+
+    strategy:
+      runOnce:
+        deploy:
+
+          steps:
+
+          - checkout: self
+
+          - task: KubernetesManifest@1
+            displayName: Deploy Backend
+            inputs:
+              action: deploy
+              kubernetesServiceConnection: $(kubernetesServiceConnection)
+              namespace: $(namespace)
+              manifests: |
+                kubernetes/backend-deployment.yaml
+                kubernetes/backend-service.yaml
+
+          - task: KubernetesManifest@1
+            displayName: Deploy Frontend
+            inputs:
+              action: deploy
+              kubernetesServiceConnection: $(kubernetesServiceConnection)
+              namespace: $(namespace)
+              manifests: |
+                kubernetes/frontend-deployment.yaml
+                kubernetes/frontend-service.yaml
