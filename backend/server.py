@@ -348,7 +348,7 @@ async def create_claim(payload: ClaimCreate, user: dict = Depends(get_current_us
 
 @api.get("/claims/mine")
 async def my_claims(user: dict = Depends(get_current_user)):
-    rows = await db.claims.find({"submitter_id": str(user["_id"])}).sort("created_at", -1).to_list(1000)
+    rows = await db.claims.find({"submitter_id": str(user["_id"])}).to_list(1000)
     return [claim_to_dict(row) for row in rows]
 
 
@@ -528,6 +528,11 @@ async def startup():
     await db.users.create_index("email", unique=True)
     await db.claims.create_index("submitter_id")
     await db.claims.create_index("status")
+
+    await db.claims.create_index("created_at")
+    await db.claims.create_index([("submitter_id", 1), ("created_at", -1)])
+    await db.claims.create_index([("status", 1), ("created_at", -1)])
+
     admin = await seed_user(ADMIN_EMAIL, ADMIN_PASSWORD, "System Admin", "admin", "IT")
     finance = await seed_user("finance@expenseflow.com", "Finance@123", "Felicia Finance", "finance", "Finance")
     senior = await seed_user("senior@expenseflow.com", "Senior@123", "Samuel Senior", "senior_manager", "Engineering")
