@@ -1,6 +1,6 @@
 import axios from "axios";
 
-export const API_BASE = window.location.origin;
+export const API_BASE = import.meta.env.VITE_BACKEND_URL || "/api";
 
 const api = axios.create({
   baseURL: `${API_BASE}/api`,
