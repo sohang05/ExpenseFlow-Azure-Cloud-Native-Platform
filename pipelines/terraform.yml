@@ -3,9 +3,9 @@ trigger:
     include:
       - develop
 
-paths:
-  include:
-    - terraform/*
+  paths:
+    include:
+      - terraform/*
 
 pool:
   vmImage: ubuntu-latest
