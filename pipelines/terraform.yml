@@ -36,8 +36,8 @@ stages:
         command: init
         workingDirectory: terraform
         backendServiceArm: $(serviceConnection)
-        backendAzureRmResourceGroupName: tfstate-rg
-        backendAzureRmStorageAccountName: expenseflowtfstate
+        backendAzureRmResourceGroupName: ExpenseFlow-TFState-RG
+        backendAzureRmStorageAccountName: expenseflowtfstate01
         backendAzureRmContainerName: tfstate
         backendAzureRmKey: terraform.tfstate
 
