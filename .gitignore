@@ -31,3 +31,11 @@ docker-data/
 *.kubeconfig
 kubernetes/backend-secret.yaml
 kubernetes/mongo-secret.yaml
+ 
+# Terraform
+terraform/.terraform/
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/crash.log
+terraform.tfvars
+*.tfvars
