@@ -15,11 +15,7 @@ spec:
     spec:
       containers:
       - name: backend
-<<<<<<< HEAD
         image: expenseflowacrapp.azurecr.io/expenseflow/backend:latest
-=======
-        image: expenseflowacrapp.azurecr.io/expenseflow/backend:v4
->>>>>>> f8c6378 (Add Kubernetes configs for backend, frontend, and MongoDB)
 
         imagePullPolicy: Always
 
