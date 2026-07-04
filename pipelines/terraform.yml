@@ -55,3 +55,45 @@ stages:
         command: plan
         workingDirectory: terraform
         environmentServiceNameAzureRM: $(serviceConnection)
+
+
+- stage: TerraformApply
+  displayName: Terraform Apply
+  dependsOn: TerraformPlan
+
+  jobs:
+  - deployment: Apply
+
+    environment: expenseflow-infra
+
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+
+          - checkout: self
+
+          - task: TerraformInstaller@1
+            inputs:
+              terraformVersion: latest
+
+          - task: TerraformTaskV4@4
+            displayName: Terraform Init
+            inputs:
+              provider: azurerm
+              command: init
+              workingDirectory: terraform
+              backendServiceArm: $(serviceConnection)
+              backendAzureRmResourceGroupName: ExpenseFlow-TFState-RG
+              backendAzureRmStorageAccountName: expenseflowtfstate01
+              backendAzureRmContainerName: tfstate
+              backendAzureRmKey: terraform.tfstate
+
+          - task: TerraformTaskV4@4
+            displayName: Terraform Apply
+            inputs:
+              provider: azurerm
+              command: apply
+              workingDirectory: terraform
+              environmentServiceNameAzureRM: $(serviceConnection)
+              commandOptions: '-auto-approve'
