@@ -1,0 +1,57 @@
+trigger:
+  branches:
+    include:
+      - develop
+
+paths:
+  include:
+    - terraform/*
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  serviceConnection: 'expenseflow-terraform-connection'
+
+stages:
+
+- stage: TerraformPlan
+  displayName: Terraform Plan
+
+  jobs:
+  - job: Plan
+
+    steps:
+
+    - checkout: self
+
+    - task: TerraformInstaller@1
+      inputs:
+        terraformVersion: latest
+
+    - task: TerraformTaskV4@4
+      displayName: Terraform Init
+      inputs:
+        provider: azurerm
+        command: init
+        workingDirectory: terraform
+        backendServiceArm: $(serviceConnection)
+        backendAzureRmResourceGroupName: tfstate-rg
+        backendAzureRmStorageAccountName: expenseflowtfstate
+        backendAzureRmContainerName: tfstate
+        backendAzureRmKey: terraform.tfstate
+
+    - task: TerraformTaskV4@4
+      displayName: Terraform Validate
+      inputs:
+        provider: azurerm
+        command: validate
+        workingDirectory: terraform
+
+    - task: TerraformTaskV4@4
+      displayName: Terraform Plan
+      inputs:
+        provider: azurerm
+        command: plan
+        workingDirectory: terraform
+        environmentServiceNameAzureRM: $(serviceConnection)
