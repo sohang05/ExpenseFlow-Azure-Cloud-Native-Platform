@@ -526,6 +526,7 @@ async def seed_user(email: str, password: str, name: str, role: str, department:
 @app.on_event("startup")
 async def startup():
     await db.users.create_index("email", unique=True)
+    await db.users.create_index("role")
     await db.claims.create_index("submitter_id")
     await db.claims.create_index("status")
 
