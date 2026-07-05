@@ -35,26 +35,24 @@ The application enables users to securely manage expenses while the infrastructu
 
 📷 Login Page
 
-```
-docs/screenshots/login.png
-```
+<img width="1881" height="876" alt="login" src="https://github.com/user-attachments/assets/e7c0a6bf-9d05-46c5-b63b-c6b9d8a76614" />
 
 📷 Dashboard
 
-```
-docs/screenshots/dashboard.png
-```
+<img width="1895" height="868" alt="dashboard" src="https://github.com/user-attachments/assets/2d985f6a-5068-4d49-837f-6384bb50e0e6" />
 
 📷 Expense Management
 
-```
-docs/screenshots/expenses.png
-```
+<img width="1908" height="853" alt="finance reimbursement page" src="https://github.com/user-attachments/assets/daacd045-47dd-4210-9a72-c12ad4577331" />
 
 📷 Analytics
 
+<img width="1896" height="851" alt="reports" src="https://github.com/user-attachments/assets/e1ff4f04-3824-400a-baba-722166ce7330" />
+
+You can find more screenshots in
 ```
-docs/screenshots/analytics.png
+docs/
+    screenshots/
 ```
 
 ---
@@ -63,19 +61,8 @@ docs/screenshots/analytics.png
 
 A complete walkthrough of the project is available below.
 
-```
-docs/videos/demo.mp4
-```
+[Demo Video](https://go.screenpal.com/watch/cOihjknUbhZ)
 
-The demo includes:
-
-- User Authentication
-- Expense CRUD Operations
-- Dashboard
-- Kubernetes Deployment
-- Azure DevOps CI/CD
-- Monitoring using Grafana
-- Infrastructure Overview
 
 ---
 
@@ -580,17 +567,6 @@ Terraform
 ```
 ---
 
-# 🎥 Demo Video
-
-A complete walkthrough of the application is available here.
-
-```
-docs/demo/
-
-ExpenseFlow-Demo.mp4
-```
----
-
 # ▶ Running the Project
 
 ## Clone Repository
@@ -882,29 +858,6 @@ Equivalent AWS Services
 | Azure Storage | Amazon S3 |
 | Azure DevOps | CodePipeline + CodeBuild |
 | Resource Group | CloudFormation Stack |
-
----
-
-# Why AKS instead of Self-managed Kubernetes?
-
-Managing Kubernetes manually involves
-
-- Control Plane
-- etcd
-- Certificates
-- Networking
-- Upgrades
-- Security patches
-
-AKS manages these automatically.
-
-Benefits
-
-- Managed control plane
-- Integrated Azure authentication
-- Easy upgrades
-- Lower operational overhead
-- Production-ready networking
 
 ---
 
